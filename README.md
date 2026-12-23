@@ -1,15 +1,17 @@
 # Bookbound
 
-A tiny, private rich-text editor you open from the terminal. Local and bite-sized (byte-sized?).
+A tiny, private rich-text editor you open from the terminal. Local and bite-sized (byte-sized?). For the terminal lovers and the analog nostalgists. 
 
-No account, no cloud, no AI. Your documents are ordinary files in folders you choose, every save is kept in a version history, and the whole look is one CSS file you can edit.
+I made this because I liked the minimalism of Google Docs but hated the privacy policy, loved Ellipsus's human- & content-first approach but thought their web app buggy, and hate hate hate all the optimized frictionless crap that passes as utility these days.
+
+NOTHING you write leaves your device. You can set up sync through GitHub (may add that functionality later) but that's out of my hands. Making a new file or opening an existing project looks like this:
 
 ```bash
 cd ~/writing/novel
 bkbd new chapter one
 ```
 
-> **macOS only for now.** Windows and Linux are planned.
+> Bookbound is **macOS only for now.** Windows and Linux are planned.
 
 ## Install
 
@@ -39,15 +41,15 @@ bkbd open chapter one    # later: opens it again
 bkbd                     # lists the documents in this folder, newest first
 ```
 
-- Your prompt comes straight back, so you can open several documents at once.
-- ⌘S saves into the same folder. There's deliberately no Open or Save As inside the window: you start and open documents from the terminal.
+- You can open several documents at once, and closing the terminal won't stop it running. 
+- When I said minimalist, I meant it: there is practically zero UI in Bookbound. All the [common shortcuts](#writing) work. Muscle memory for the win, baby! (I never claimed to pass any UI/UX classes in uni.)
 - A document can only be open in one window at a time, so two windows can never overwrite each other.
 - No extension means formatted text, saved as `.html` (so it also opens in any browser). See [Two ways to see a document](#two-ways-to-see-a-document) for Markdown and plain text.
 - Names with spaces don't need quotes, and typos are fine: `bkbd open chaptr one` suggests what you meant.
 
 ## Two ways to see a document
 
-Every document opens formatted. Add `as md` to see and edit the same document as Markdown instead:
+Every document opens formatted. Add `as md` to see and edit the same document as Markdown instead (this one goes out to my friend Matt Billman who loves Markdown), like so:
 
 ```bash
 bkbd open chapter one          # formatted (the default)
@@ -55,7 +57,7 @@ bkbd open chapter one as md    # the same document, as Markdown text
 bkbd new chapter two as md     # a new document, starting in the Markdown view
 ```
 
-**`as` only changes how you see a document, never the file.** `chapter one.html` stays an `.html` file whichever view you save it from, and its version history carries on as usual. The status bar says `· Markdown` when you're in the Markdown view.
+**`as` only changes how you see a document, not the file type.** `chapter one.html` stays an `.html` file whichever view you save it from, and its version history carries on as usual. The status bar says `· Markdown` when you're in the Markdown view.
 
 The file type comes from the name instead:
 
@@ -87,7 +89,7 @@ Pasting always pastes plain text, so web pages can't drag in their own fonts and
 
 ## Version history
 
-Every ⌘S also keeps a copy, so a bad edit is never permanent.
+Every ⌘S also keeps a copy in case you accidentally delete everything and save the file and close it. Geez. Get it together.
 
 ```bash
 bkbd history chapter one                          # list versions, newest first
@@ -111,7 +113,7 @@ Versions of chapter one.html (newest first):
 
 ## Make it yours
 
-The whole look is one CSS file, with a note on every setting:
+The whole look is one CSS file (I LOVE CSS RAHH) that you can customize as much or as little as you want.
 
 ```bash
 bkbd theme           # open ~/.config/bookbound/theme.css in your text editor
@@ -134,12 +136,12 @@ For a printed-book look, try:
 
 ## Privacy
 
-Bookbound never connects to the internet. There's no account, no telemetry, no sync and no AI. It reads and writes only:
+Bookbound never connects to the internet, so there's no load time, no login, nothing. It reads and writes only:
 
 - the documents you open, and their `.bkbd-history` folders beside them
 - `~/.config/bookbound/`: your theme, an error log, and small lock files that stop a document opening twice
 
-If you keep documents in iCloud Drive, Dropbox or similar, that service has copies too. That's your choice, not Bookbound's.
+If you keep documents in iCloud Drive, Dropbox or similar, that service has copies too. That's your choice, not Bookbound's, not mine. Please don't get me involved. I do not want to know what you're working on. I'm sure you'll post it on Royal Road or something.
 
 ## Troubleshooting
 
