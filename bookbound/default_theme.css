@@ -90,9 +90,9 @@
 
   --size:          18px;  /* text size. 16 to 22px is comfortable for most. */
 
-  --line:          1.65;  /* LINE SPACING: distance between lines in a
+  --line:          1.2;  /* LINE SPACING: distance between lines in a
                              paragraph, as a multiple of the text size.
-                             1.2 tight · 1.5 normal · 1.8 airy · 2 double-spaced */
+                             1 = single-spaced · 1.5 is spacious · 2 double-spaced */
 
   --paragraph:     0.8em; /* PARAGRAPH SPACING: extra gap after each paragraph.
                              0 = no gap (pair with --indent for a book look)
@@ -107,8 +107,7 @@
                              Negative values pull words closer.               */
 
   --letter-spacing: 0;    /* LETTER SPACING (tracking): extra space between
-                             letters. Keep it tiny: 0.01em to 0.03em. Large
-                             values make body text harder to read.            */
+                             letters. Can go into negatives.            */
 
   --align:         left;  /* left · justify (straight right edge, like a book)
                              · center (fine for poems, tiring for prose)      */
@@ -120,12 +119,26 @@
 
   /* ---------- Page layout ------------------------------------------- */
 
-  --width:         40rem; /* MAX WIDTH of the text column. Around 60 to 75
-                             characters per line is easiest to read; 40rem is
-                             about that at 18px. Use 100% for full width.    */
+  /* WIDTH of the text column. It follows the window size:
+       - in a small window, the text is a share of the window (80%)
+       - in a big or full-screen window, it stops growing (40rem), so lines
+         don't get too long to read comfortably.
+     The switch-over is smooth as you resize: with these values it happens
+     at a window about 800px wide (where 80% = 40rem).
+
+     Note: rem is NOT a percentage. 1rem = the base text size (16px), so
+     40rem is a fixed ~640px. For "always 70% of the window", use 70%.     */
+
+  --width-small: 80%;     /* share of the window in small windows */
+  --width-max:   40rem;   /* never wider than this. Try 50rem for wider,
+                             or 100% for no limit                            */
+  --width:       min(var(--width-small), var(--width-max));
+                          /* min() = "whichever is smaller". To go back to one
+                             fixed width, replace this line with e.g. 70%    */
 
   --margin-top:    5rem;  /* space above the first line */
-  --margin-side:   2rem;  /* minimum space left and right in narrow windows */
+  --margin-side:   0;     /* extra space inside the column, left and right.
+                             0 is fine: --width-small already leaves margins */
   --margin-bottom: 8rem;  /* space below the last line, so you're never
                              typing at the very bottom edge of the window    */
 }

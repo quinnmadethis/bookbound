@@ -121,7 +121,7 @@ bkbd theme path      # print where it is
 bkbd theme reset     # put the default back
 ```
 
-Changes show up **live** in every open window as soon as you save the file. The top of the file has the main settings in one place: colors, fonts (body, headings, plain text), size, line spacing, paragraph spacing, first-line indent, word and letter spacing, alignment, hyphenation, column width and margins. Further down you can style headings, lists, quotes and the status bar one by one.
+Changes show up **live** in every open window as soon as you save the file. The top of the file has the main settings in one place: colors, fonts (body, headings, plain text), size, line spacing, paragraph spacing, first-line indent, word and letter spacing, alignment, hyphenation, column width (80% of a small window, capped at a comfortable reading width in a big one) and margins. Further down you can style headings, lists, quotes and the status bar one by one.
 
 For a printed-book look, try:
 
