@@ -22,9 +22,10 @@ classifiers = [
     "Topic :: Text Editors :: Word Processors",
 ]
 
-# Add these once the code lives somewhere public, e.g. GitHub:
-# [project.urls]
-# Homepage = "https://github.com/YOUR-NAME/bookbound"
+[project.urls]
+Homepage = "https://github.com/quinnathy/bookbound"
+Issues = "https://github.com/quinnathy/bookbound/issues"
+Changelog = "https://github.com/quinnathy/bookbound/blob/main/CHANGELOG.md"
 
 [project.scripts]
 bkbd = "bookbound.__main__:main"
