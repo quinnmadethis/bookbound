@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+
+- **Markdown view:** add `as md` to `bkbd open` or `bkbd new` to edit a document as Markdown. The file keeps its own format.
+- `.md` files now open formatted by default and save back as Markdown.
+- The status bar and window title show when you're in the Markdown view.
+
 ## 0.5.0
 
 - Renamed to **Bookbound**; the command is now `bkbd`.

@@ -3,21 +3,22 @@
    =====================================================================
 
    This file controls how Bookbound looks. Change a value, save, and every
-   open Bookbound window updates within a second. Nothing here can damage
-   your documents: it only changes how they're *shown*.
+   open Bookbound window updates basically instantly; nothing in here will
+   affect existing content, just aesthetics.
 
    Broke something?    bkbd theme reset    (puts this file back)
 
    ---------------------------------------------------------------------
-   HOW TO READ THIS FILE (2-minute CSS primer)
+   HOW TO READ THIS FILE (2-minute CSS CRASH COURSE!!!)
    ---------------------------------------------------------------------
 
-   1. Lines between slash-star and star-slash, like this whole block,
-      are comments. Bookbound ignores them. Use them for your own notes.
+   1. Lines between slash-star (/ then *) and star-slash (* then /) like
+      this WHOLE BLOCK are comments. They do not affect anything. 
+      Use to remember why you changed xyz.
 
    2. A setting looks like:      --size: 18px;
-      name, colon, value, semicolon. Forgetting the semicolon is the
-      #1 reason a change "does nothing".
+      name, colon, value, semicolon. 
+      REMEMBER THE SEMICOLON!
 
    3. Units you'll see:
         px    pixels. Fixed size. 16px is normal web text.
@@ -29,20 +30,18 @@
 
    4. Colors are hex codes: #RRGGBB (red, green, blue, 00 to ff).
         #000000 black   #ffffff white   #1c1c1c near-black
-      Any color picker gives you these. Names like  white  or  tomato
-      work too.
+      Any color picker gives you these. Some color names work just as text.
+      Sometimes I like to put in random words and see if CSS has it pre-loaded
+      as a color. Like 'tomato.'
 
    5. To "disable" a line without deleting it, put slash-star before it
-      and star-slash after it. (Comments can't go inside other comments,
-      which is why this guide spells them out in words.)
+      and star-slash after it. This works for individual lines as well as blocks.
 
-   Most people only ever need SECTION 1. Sections 2 and 3 are for
-   finer control.
    ===================================================================== */
 
 
 /* =====================================================================
-   SECTION 1: THE DIALS
+   SECTION 1: BIG PICTURE
    Everything below in the file reads from these. Change them here.
    ===================================================================== */
 
@@ -133,9 +132,9 @@
 
 
 /* =====================================================================
-   SECTION 2: WHERE THE DIALS GET USED
-   You rarely need to edit below here. It's here so you can see
-   what each dial actually controls, and for finer tweaks.
+   SECTION 2: SMALLER PICTURE
+   More of a fine-toothed comb. For people who used to have Tumblr accounts and
+   would open it in HTML mode to make sure stuff looked the way they wanted.
 
    How to read a "rule":
        #editor p { margin: 0; }
@@ -186,7 +185,7 @@ body.plain #editor {
 
 
 /* =====================================================================
-   SECTION 3: INDIVIDUAL PIECES
+   SECTION 3: VERY SMALL PICTURES
    ===================================================================== */
 
 /* ---------- Headings ----------------------------------------------- */

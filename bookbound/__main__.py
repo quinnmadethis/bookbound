@@ -3,6 +3,7 @@
     bkbd                  list documents in this folder
     bkbd new NAME         make a document here and open it
     bkbd open NAME        open a document here
+                          (add "as md" to either to edit it as Markdown)
     bkbd history NAME     list saved versions of a document
     bkbd restore NAME N   bring back version N (add --as OTHER to restore into a copy)
     bkbd theme [edit|path|reset]
@@ -19,7 +20,7 @@ import time
 from pathlib import Path
 
 from . import __version__, history
-from .files import (RICH_SUFFIXES, config_dir, create_doc, doc_path, docs_in, ensure_user_theme,
+from .files import (MD_SUFFIXES, RICH_SUFFIXES, config_dir, create_doc, doc_path, docs_in, ensure_user_theme,
                     find_doc, is_open, log_path, write_atomic)
 
 
@@ -40,13 +41,13 @@ def short(path: Path, folder: Path) -> str:
 
 
 # ---------------------------------------------------------------- windows
-def launch(path: Path, wait: bool) -> None:
+def launch(path: Path, wait: bool, view: str = "rich") -> None:
     """Open a window for `path`. By default it runs as its own process so your
     terminal prompt comes straight back and you can open another document."""
     if is_open(path):
         fail(f"{path.name} is already open in another window.")
 
-    cmd = [sys.executable, "-m", "bookbound.app", str(path)]
+    cmd = [sys.executable, "-m", "bookbound.app", str(path), view]
     if wait:
         sys.exit(subprocess.call(cmd))
 
@@ -79,13 +80,38 @@ def cmd_list(folder: Path) -> None:
     say("\nOpen one with:  bkbd open NAME")
 
 
-def cmd_new(name: str, folder: Path, wait: bool) -> None:
+VIEWS = {"md": "md", "markdown": "md", "rich": "rich"}
+FORMAT_WORDS = {"pdf", "txt", "text", "plain", "html", "docx", "doc", "rtf", "word"}
+
+
+def split_view(words: list[str]) -> tuple[str, str]:
+    """`chapter one as md` -> ("chapter one", "md"). `as` only ever changes how
+    you SEE a document, never what kind of file it is."""
+    if len(words) >= 3 and words[-2].lower() == "as" and words[-1].lower() in VIEWS:
+        return " ".join(words[:-2]), VIEWS[words[-1].lower()]
+    # "as pdf" or "as mdd" was probably meant as a view; "art as life" is just a name.
+    if len(words) >= 3 and words[-2].lower() == "as":
+        last = words[-1].lower()
+        if last in FORMAT_WORDS or difflib.get_close_matches(last, VIEWS, n=1, cutoff=0.6):
+            fail(f"'{words[-1]}' isn't a view. Use  as md  or  as rich  (or leave it off for rich text).")
+    return " ".join(words), "rich"
+
+
+def check_view(path: Path, view: str) -> None:
+    # Plain-text files (.txt, .py, ...) have one view; "as rich" on them just opens them.
+    if view == "md" and path.suffix.lower() not in RICH_SUFFIXES | MD_SUFFIXES:
+        fail(f"{path.name} is a plain-text file, so it has no formatting to show as Markdown.\n"
+             f"  Open it normally:  bkbd open {path.name}")
+
+
+def cmd_new(name: str, folder: Path, wait: bool, view: str = "rich") -> None:
     path = doc_path(name, folder)
     if path.exists():
         fail(f"{short(path, folder)} already exists. Open it with:  bkbd open {name}")
+    check_view(path, view)
     create_doc(path)
-    say(f"Created {short(path, folder)}")
-    launch(path, wait)
+    say(f"Created {short(path, folder)}" + ("  (opening as Markdown)" if view == "md" else ""))
+    launch(path, wait, view)
 
 
 def must_find(name: str, folder: Path) -> Path:
@@ -99,8 +125,10 @@ def must_find(name: str, folder: Path) -> Path:
     return path
 
 
-def cmd_open(name: str, folder: Path, wait: bool) -> None:
-    launch(must_find(name, folder), wait)
+def cmd_open(name: str, folder: Path, wait: bool, view: str = "rich") -> None:
+    path = must_find(name, folder)
+    check_view(path, view)
+    launch(path, wait, view)
 
 
 def cmd_history(name: str, folder: Path) -> None:
@@ -196,7 +224,8 @@ def _main(argv: list[str] | None = None) -> None:
         s = sub.add_parser(name, help=help_)
         s.add_argument("name", nargs="+",
                        help="document name; no extension means .html (rich text). "
-                            "Spaces are fine: bkbd new chapter one")
+                            "Spaces are fine: bkbd new chapter one. "
+                            "End with 'as md' to edit it as Markdown")
         s.add_argument("--wait", action="store_true",
                        help="keep the terminal busy until the window closes (handy for debugging)")
 
@@ -215,9 +244,11 @@ def _main(argv: list[str] | None = None) -> None:
     folder = Path.cwd()
 
     if args.command == "new":
-        cmd_new(" ".join(args.name), folder, args.wait)
+        name, view = split_view(args.name)
+        cmd_new(name, folder, args.wait, view)
     elif args.command == "open":
-        cmd_open(" ".join(args.name), folder, args.wait)
+        name, view = split_view(args.name)
+        cmd_open(name, folder, args.wait, view)
     elif args.command == "history":
         cmd_history(" ".join(args.name), folder)
     elif args.command == "restore":

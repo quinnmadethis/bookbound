@@ -16,7 +16,8 @@ from pathlib import Path
 HERE = Path(__file__).parent
 DEFAULT_THEME = HERE / "default_theme.css"
 RICH_SUFFIXES = {".html", ".htm"}
-DOC_SUFFIXES = RICH_SUFFIXES | {".txt", ".md"}
+MD_SUFFIXES = {".md", ".markdown"}
+DOC_SUFFIXES = RICH_SUFFIXES | MD_SUFFIXES | {".txt"}
 
 
 # ---------------------------------------------------------------- config / theme
@@ -69,7 +70,7 @@ def find_doc(name: str, folder: Path) -> Path | None:
     exact = (exact if exact.is_absolute() else folder / exact)
     if exact.is_file():
         return exact.resolve()
-    for suffix in (".html", ".htm", ".txt", ".md"):
+    for suffix in (".html", ".htm", ".md", ".markdown", ".txt"):
         candidate = exact.with_name(exact.name + suffix)
         if candidate.is_file():
             return candidate.resolve()

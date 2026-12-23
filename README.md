@@ -42,8 +42,30 @@ bkbd                     # lists the documents in this folder, newest first
 - Your prompt comes straight back, so you can open several documents at once.
 - ⌘S saves into the same folder. There's deliberately no Open or Save As inside the window: you start and open documents from the terminal.
 - A document can only be open in one window at a time, so two windows can never overwrite each other.
-- No extension means rich text, saved as `.html` (so it also opens in any browser). `bkbd new todo.txt` or `notes.md` makes a plain-text document.
+- No extension means formatted text, saved as `.html` (so it also opens in any browser). See [Two ways to see a document](#two-ways-to-see-a-document) for Markdown and plain text.
 - Names with spaces don't need quotes, and typos are fine: `bkbd open chaptr one` suggests what you meant.
+
+## Two ways to see a document
+
+Every document opens formatted. Add `as md` to see and edit the same document as Markdown instead:
+
+```bash
+bkbd open chapter one          # formatted (the default)
+bkbd open chapter one as md    # the same document, as Markdown text
+bkbd new chapter two as md     # a new document, starting in the Markdown view
+```
+
+**`as` only changes how you see a document, never the file.** `chapter one.html` stays an `.html` file whichever view you save it from, and its version history carries on as usual. The status bar says `· Markdown` when you're in the Markdown view.
+
+The file type comes from the name instead:
+
+| You type | File | Opens as |
+|---|---|---|
+| `bkbd new notes` | `notes.html` | formatted |
+| `bkbd new notes.md` | `notes.md` (real Markdown) | formatted, saved back as Markdown |
+| `bkbd new notes.txt` | `notes.txt` | plain text (no formatting, so no `as md`) |
+
+Add `as md` to any `.html` or `.md` document to edit its Markdown directly. Markdown has no underline, so underlined text appears as `<u>like this</u>`.
 
 ## Writing
 

@@ -8,6 +8,7 @@
   let api = null;
   let rich = true;      // false for .txt/.md/etc: no formatting
   let name = "";
+  let viewLabel = "";   // "Markdown" when a document is opened "as md"
   let saved = "";       // content as of last save, for the dirty check
   let wasDirty = false;
   let themeVersion = null;
@@ -53,7 +54,7 @@
   function refreshStatus() {
     const dirty = current() !== saved;
     fileLabel.innerHTML = "";
-    fileLabel.append(name);
+    fileLabel.append(viewLabel ? `${name} · ${viewLabel}` : name);
     if (dirty) {
       const dot = document.createElement("span");
       dot.className = "dirty";
@@ -207,6 +208,7 @@
     const doc = await api.load();
     name = doc.name;
     rich = doc.rich;
+    viewLabel = doc.view || "";
     document.body.classList.toggle("plain", !rich);
     document.title = name;
     setContent(doc.content);

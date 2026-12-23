@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bookbound"
-version = "0.5.0"
+version = "0.6.0"
 description = "A tiny, private rich-text editor you open from the terminal. Local and bite-sized (byte-sized?)."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "quinnmadethis" }]
 requires-python = ">=3.9"
-dependencies = ["pywebview>=5.0"]
+dependencies = ["pywebview>=5.0", "markdown>=3.4", "markdownify>=0.13"]
 keywords = ["writing", "editor", "rich text", "privacy", "terminal", "macos"]
 classifiers = [
     "Development Status :: 3 - Alpha",

@@ -30,6 +30,7 @@ bookbound/
   __main__.py          the `bkbd` command: new / open / list / history / restore / theme
   files.py             names → paths, saving, theme file, one-window-per-file locks
   history.py           version history: when to keep a copy, thinning, listing
+  convert.py           formatted text (HTML) ⇄ Markdown, for the `as md` view and .md files
   app.py               the window: runs as its own process, talks to editor.js
   web/index.html       page layout and the ⌘/ shortcut help
   web/editor.js        editing, shortcuts, Markdown-style input, live theme reload
@@ -38,7 +39,9 @@ bookbound/
 
 The window is a small web page shown by [pywebview](https://pywebview.flowrl.com/). Python handles files; JavaScript handles editing. Any public method on the `Api` class in `app.py` can be called from JavaScript as `await pywebview.api.method_name()`. Names starting with `_` stay hidden from JavaScript.
 
-`bkbd new` / `open` start the window as a separate process (`python -m bookbound.app PATH`), so the terminal prompt comes straight back.
+`bkbd new` / `open` start the window as a separate process (`python -m bookbound.app PATH VIEW`), so the terminal prompt comes straight back.
+
+**Format vs. view:** a document's *format* is its file type (`.html`, `.md`, `.txt`) and never changes. Its *view* (`rich` or `md`) is how the window shows it. `Api.load()` converts from the format to the view, and `Api.save()` converts back, so every format/view pair saves in the file's own format.
 
 ## Debugging
 

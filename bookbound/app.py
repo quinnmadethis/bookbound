@@ -14,7 +14,8 @@ from pathlib import Path
 import webview
 
 from . import history
-from .files import (RICH_SUFFIXES, DEFAULT_THEME, ensure_user_theme, release_lock,
+from .convert import html_to_md, md_to_html
+from .files import (MD_SUFFIXES, RICH_SUFFIXES, DEFAULT_THEME, ensure_user_theme, release_lock,
                     take_lock, unwrap_html, user_theme_path, wrap_html, write_atomic)
 
 WEB = Path(__file__).parent / "web"
@@ -25,22 +26,40 @@ class Api:
     """Every public method here can be called from editor.js as
     `await pywebview.api.method_name(...)`. Names starting with _ are hidden."""
 
-    def __init__(self, path: Path) -> None:
+    def __init__(self, path: Path, view: str = "rich") -> None:
         self._path = path
-        self._rich = path.suffix.lower() in RICH_SUFFIXES
+        # What the FILE is...
+        suffix = path.suffix.lower()
+        self._format = "html" if suffix in RICH_SUFFIXES else "md" if suffix in MD_SUFFIXES else "text"
+        # ...and how you're looking at it. Plain-text files only have one view.
+        self._view = "text" if self._format == "text" else view
         self._window: webview.Window | None = None
         self._dirty = False
         self._closing = False
 
     def load(self) -> dict:
+        """File on disk → what the editor shows."""
         text = self._path.read_text(encoding="utf-8") if self._path.exists() else ""
-        if self._rich:
+        if self._format == "html":
             text = unwrap_html(text)
-        return {"name": self._path.name, "rich": self._rich, "content": text}
+            if self._view == "md":
+                text = html_to_md(text)
+        elif self._format == "md" and self._view == "rich":
+            text = md_to_html(text)
+        labels = {"rich": "", "md": "Markdown", "text": ""}
+        return {"name": self._path.name, "rich": self._view == "rich",
+                "content": text, "view": labels[self._view]}
 
     def save(self, content: str) -> dict:
+        """What the editor shows → file on disk, in the file's own format."""
         try:
-            out = wrap_html(content, self._path.stem) if self._rich else content
+            if self._format == "html":
+                body = content if self._view == "rich" else md_to_html(content)
+                out = wrap_html(body, self._path.stem)
+            elif self._format == "md" and self._view == "rich":
+                out = html_to_md(content)
+            else:
+                out = content
             write_atomic(self._path, out)
         except OSError as e:
             return {"ok": False, "error": str(e)}
@@ -101,14 +120,14 @@ def build_page() -> str:
     return page
 
 
-def run(path: Path) -> None:
+def run(path: Path, view: str = "rich") -> None:
     """Open one window for one document. Blocks until the window closes."""
     ensure_user_theme()
     take_lock(path)
     try:
-        api = Api(path)
+        api = Api(path, view)
         window = webview.create_window(
-            path.name,
+            f"{path.name} (Markdown)" if api._view == "md" else path.name,
             html=build_page(),
             js_api=api,
             width=960,
@@ -126,5 +145,5 @@ def run(path: Path) -> None:
 
 
 if __name__ == "__main__":
-    # `python -m bookbound.app /path/to/doc.html`, which is how the command line starts a window
-    run(Path(sys.argv[1]))
+    # `python -m bookbound.app /path/to/doc.html [rich|md]`: how the command line starts a window
+    run(Path(sys.argv[1]), sys.argv[2] if len(sys.argv) > 2 else "rich")
