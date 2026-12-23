@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  /* Structural styles only. Colors and fonts live in the theme file. */
+  html, body { margin: 0; height: 100%; }
+  body { overflow-y: auto; }
+  #editor { margin: 0 auto; min-height: 100%; box-sizing: border-box; outline: none; word-wrap: break-word; }
+  body.plain #editor { white-space: pre-wrap; }
+  #status {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    padding: 8px 16px; display: flex; justify-content: space-between;
+    pointer-events: none; transition: opacity 0.4s;
+  }
+  body.typing #status { opacity: 0; }
+  #help {
+    position: fixed; inset: 0; display: none;
+    align-items: center; justify-content: center;
+  }
+  #help.open { display: flex; }
+  #help table { border-spacing: 24px 8px; font-size: 14px; }
+  #help td:first-child { text-align: right; }
+</style>
+<style>/*__DEFAULT_THEME__*/</style>
+<style id="user-theme"></style>
+</head>
+<body class="typing">
+  <div id="editor" contenteditable="true" spellcheck="true"></div>
+  <div id="status"><span id="file"></span><span id="hint">⌘/ shortcuts</span></div>
+  <div id="help">
+    <table>
+      <tr><td><kbd>⌘S</kbd></td><td>Save</td></tr>
+      <tr><td><kbd>⌘B</kbd> <kbd>⌘I</kbd> <kbd>⌘U</kbd></td><td>Bold, italic, underline</td></tr>
+      <tr><td><kbd>⌘1</kbd> <kbd>⌘2</kbd> <kbd>⌘3</kbd></td><td>Heading 1, 2, 3</td></tr>
+      <tr><td><kbd>⌘0</kbd></td><td>Normal text</td></tr>
+      <tr><td><kbd>⌘⇧8</kbd> <kbd>⌘⇧7</kbd></td><td>Bullet / numbered list</td></tr>
+      <tr><td><kbd>⌘⇧.</kbd></td><td>Quote</td></tr>
+      <tr><td>Type <kbd>#</kbd> <kbd>##</kbd> <kbd>-</kbd> <kbd>1.</kbd> <kbd>&gt;</kbd> + space</td><td>Same, Markdown-style</td></tr>
+      <tr><td><kbd>⌘Z</kbd> <kbd>⌘⇧Z</kbd></td><td>Undo / redo</td></tr>
+      <tr><td><kbd>⌘W</kbd></td><td>Close</td></tr>
+    </table>
+  </div>
+<script>/*__EDITOR_JS__*/</script>
+</body>
+</html>

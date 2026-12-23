@@ -1,0 +1,269 @@
+/* =====================================================================
+   bkbd theme
+   =====================================================================
+
+   This file controls how Bookbound looks. Change a value, save, and every
+   open Bookbound window updates within a second. Nothing here can damage
+   your documents: it only changes how they're *shown*.
+
+   Broke something?    bkbd theme reset    (puts this file back)
+
+   ---------------------------------------------------------------------
+   HOW TO READ THIS FILE (2-minute CSS primer)
+   ---------------------------------------------------------------------
+
+   1. Lines between slash-star and star-slash, like this whole block,
+      are comments. Bookbound ignores them. Use them for your own notes.
+
+   2. A setting looks like:      --size: 18px;
+      name, colon, value, semicolon. Forgetting the semicolon is the
+      #1 reason a change "does nothing".
+
+   3. Units you'll see:
+        px    pixels. Fixed size. 16px is normal web text.
+        em    relative to the current text size. 1em = one text-height,
+              so 0.5em is half a line. Scales when you change --size.
+        rem   like em, but always relative to the page's base size.
+        %     percent of the surrounding space.
+        plain number (line height only): 1.5 = 1.5 × the text size.
+
+   4. Colors are hex codes: #RRGGBB (red, green, blue, 00 to ff).
+        #000000 black   #ffffff white   #1c1c1c near-black
+      Any color picker gives you these. Names like  white  or  tomato
+      work too.
+
+   5. To "disable" a line without deleting it, put slash-star before it
+      and star-slash after it. (Comments can't go inside other comments,
+      which is why this guide spells them out in words.)
+
+   Most people only ever need SECTION 1. Sections 2 and 3 are for
+   finer control.
+   ===================================================================== */
+
+
+/* =====================================================================
+   SECTION 1: THE DIALS
+   Everything below in the file reads from these. Change them here.
+   ===================================================================== */
+
+:root {
+
+  /* ---------- Colors ------------------------------------------------ */
+
+  --bg:        #1c1c1c;   /* page background */
+  --text:      #d4d4d4;   /* main text */
+  --muted:     #6a6a6a;   /* quieter text: status bar, quotes, small headings */
+  --accent:    #e0c080;   /* cursor and the "unsaved" dot */
+  --selection: #3a3d41;   /* highlight behind selected text */
+
+  /* Light theme to try: swap the five lines above for
+       --bg: #fbf8f1;  --text: #2b2b2b;  --muted: #9a958c;
+       --accent: #b5562f;  --selection: #e8e0cc;                      */
+
+
+  /* ---------- Fonts ------------------------------------------------- */
+
+  /* A font "stack": Bookbound uses the FIRST font in the list that's
+     installed on your computer, and falls back to the next one if not.
+     Always end with a generic family (serif, sans-serif, monospace) as
+     a safety net.
+
+     Names with spaces need quotes: "Iowan Old Style".
+     To see what's installed on a Mac: open the Font Book app.
+
+     Some Mac fonts to try:
+       serif:       "Iowan Old Style", Charter, Palatino, Baskerville, Georgia
+       sans-serif:  -apple-system (the Mac system font), "Avenir Next",
+                    "Gill Sans", "Helvetica Neue"
+       mono:        "SF Mono", Menlo, Monaco, "Courier New"             */
+
+  --font:          "Iowan Old Style", Charter, Georgia, serif;  /* body text */
+  --heading-font:  var(--font);   /* headings; var(--font) means "same as body".
+                                     Try: "Avenir Next", sans-serif           */
+  --mono:          "SF Mono", Menlo, monospace;  /* plain-text files (.txt, .md) */
+
+  --weight:        400;   /* thickness of body text. 400 = normal, 300 = light,
+                             500 = medium. Only works if the font has that
+                             weight installed; otherwise you'll see no change. */
+
+
+  /* ---------- Size and spacing -------------------------------------- */
+
+  --size:          18px;  /* text size. 16 to 22px is comfortable for most. */
+
+  --line:          1.65;  /* LINE SPACING: distance between lines in a
+                             paragraph, as a multiple of the text size.
+                             1.2 tight · 1.5 normal · 1.8 airy · 2 double-spaced */
+
+  --paragraph:     0.8em; /* PARAGRAPH SPACING: extra gap after each paragraph.
+                             0 = no gap (pair with --indent for a book look)
+                             1em = one blank line's worth                     */
+
+  --indent:        0;     /* FIRST-LINE INDENT for paragraphs.
+                             0 = none · 1.5em = classic book indent           */
+
+  --word-spacing:  0;     /* WORD SPACING: extra space between words.
+                             0 = the font's natural spacing.
+                             0.05em subtle · 0.15em noticeable.
+                             Negative values pull words closer.               */
+
+  --letter-spacing: 0;    /* LETTER SPACING (tracking): extra space between
+                             letters. Keep it tiny: 0.01em to 0.03em. Large
+                             values make body text harder to read.            */
+
+  --align:         left;  /* left · justify (straight right edge, like a book)
+                             · center (fine for poems, tiring for prose)      */
+
+  --hyphens:       manual; /* auto = break long words with hyphens at line
+                              ends. Pairs well with justify, which otherwise
+                              can leave big gaps between words.              */
+
+
+  /* ---------- Page layout ------------------------------------------- */
+
+  --width:         40rem; /* MAX WIDTH of the text column. Around 60 to 75
+                             characters per line is easiest to read; 40rem is
+                             about that at 18px. Use 100% for full width.    */
+
+  --margin-top:    5rem;  /* space above the first line */
+  --margin-side:   2rem;  /* minimum space left and right in narrow windows */
+  --margin-bottom: 8rem;  /* space below the last line, so you're never
+                             typing at the very bottom edge of the window    */
+}
+
+
+/* =====================================================================
+   SECTION 2: WHERE THE DIALS GET USED
+   You rarely need to edit below here. It's here so you can see
+   what each dial actually controls, and for finer tweaks.
+
+   How to read a "rule":
+       #editor p { margin: 0; }
+       ^^^^^^^^^   ^^^^^^^^^^
+       WHAT to style   HOW to style it
+
+   #editor   = the writing area (# means "the element with this id")
+   #editor p = paragraphs inside the writing area
+   h1 h2 h3  = heading levels 1, 2, 3  (⌘1 ⌘2 ⌘3)
+   ===================================================================== */
+
+/* The whole window */
+html, body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* The writing area */
+#editor {
+  font-family:    var(--font);
+  font-size:      var(--size);
+  font-weight:    var(--weight);
+  line-height:    var(--line);
+  word-spacing:   var(--word-spacing);
+  letter-spacing: var(--letter-spacing);
+  text-align:     var(--align);
+  hyphens:        var(--hyphens);
+  -webkit-hyphens: var(--hyphens);  /* the same thing, for the Mac's web engine */
+
+  max-width: var(--width);
+  /* padding goes: top, right, bottom, left (clockwise from the top) */
+  padding: var(--margin-top) var(--margin-side) var(--margin-bottom) var(--margin-side);
+
+  caret-color: var(--accent);       /* the blinking cursor */
+}
+
+/* Paragraphs */
+#editor p {
+  margin: 0 0 var(--paragraph);     /* top, sides, bottom: space goes BELOW */
+  text-indent: var(--indent);
+}
+
+/* Plain-text files (.txt, .md, …) use the mono font, slightly smaller */
+body.plain #editor {
+  font-family: var(--mono);
+  font-size: calc(var(--size) * 0.85);  /* calc() does math: 85% of --size */
+}
+
+
+/* =====================================================================
+   SECTION 3: INDIVIDUAL PIECES
+   ===================================================================== */
+
+/* ---------- Headings ----------------------------------------------- */
+/* font-size in em is relative to body text: 1.9em = 1.9× as big.
+   margin: space above, sides, space below.                              */
+
+#editor h1, #editor h2, #editor h3 {
+  font-family: var(--heading-font);
+  text-align: left;       /* headings stay left even if body is justified */
+  text-indent: 0;
+}
+
+#editor h1 {
+  font-size: 1.9em;
+  line-height: 1.2;       /* big text needs tighter line spacing */
+  margin: 1.2em 0 0.4em;
+}
+
+#editor h2 {
+  font-size: 1.4em;
+  line-height: 1.3;
+  margin: 1.1em 0 0.3em;
+}
+
+#editor h3 {
+  font-size: 1.1em;
+  margin: 1em 0 0.2em;
+  text-transform: uppercase;   /* none · uppercase · lowercase · capitalize */
+  letter-spacing: 0.05em;      /* caps look better slightly spaced out */
+  color: var(--muted);
+}
+
+/* ---------- Lists (⌘⇧8, ⌘⇧7, or type "- ") ------------------------- */
+#editor ul, #editor ol {
+  margin: 0 0 var(--paragraph);
+  padding-left: 1.5em;         /* how far list items are indented */
+}
+#editor li { margin-bottom: 0.2em; }   /* gap between list items */
+/* Bullet style: try  list-style: "– ";  or  square  or  circle */
+#editor ul { list-style: disc; }
+
+/* ---------- Quotes (⌘⇧. or type "> ") ------------------------------ */
+#editor blockquote {
+  margin: 0 0 var(--paragraph);
+  padding-left: 1em;
+  border-left: 2px solid var(--muted);   /* thickness, style, color.
+                                            "none" removes the line */
+  color: var(--muted);
+  font-style: italic;                    /* normal · italic */
+}
+
+/* ---------- Bold, italic, underline -------------------------------- */
+#editor b, #editor strong { font-weight: 700; }   /* try 600 for softer bold */
+#editor u {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;         /* gap between text and underline */
+}
+
+/* ---------- Selected text ------------------------------------------ */
+::selection { background: var(--selection); }
+
+/* ---------- Status bar --------------------------------------------- */
+/* The line at the bottom (file name, unsaved dot). It fades out while
+   you type and comes back when you move the mouse.                     */
+#status {
+  color: var(--muted);
+  font-family: -apple-system, system-ui, sans-serif;
+  font-size: 12px;
+  /* display: none; */    /* ← remove the slash-stars to hide it completely */
+}
+#status .dirty { color: var(--accent); }   /* the "unsaved" dot */
+
+/* ---------- Shortcut help (⌘/) ------------------------------------- */
+#help {
+  background: rgba(20, 20, 20, 0.96);   /* rgba = red, green, blue, opacity
+                                           (opacity 0 = invisible, 1 = solid) */
+  color: var(--text);
+  font-family: -apple-system, system-ui, sans-serif;
+}
+#help kbd { color: var(--accent); }
