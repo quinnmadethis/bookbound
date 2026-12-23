@@ -5,6 +5,7 @@
 - **Markdown view:** add `as md` to `bkbd open` or `bkbd new` to edit a document as Markdown. The file keeps its own format.
 - `.md` files now open formatted by default and save back as Markdown.
 - The status bar and window title show when you're in the Markdown view.
+- **Export:** `bkbd export NAME as pdf`, `as txt` or `as ao3` (HTML for AO3, copied to the clipboard). Exports go into an `exports/` folder.
 - The text column now follows the window size: 80% of a small window, capped at 40rem in a big one (`--width-small`, `--width-max` in the theme).
 
 ## 0.5.0

@@ -11,7 +11,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "quinnmadethis" }]
 requires-python = ">=3.9"
-dependencies = ["pywebview>=5.0", "markdown>=3.4", "markdownify>=0.13"]
+dependencies = ["pywebview>=5.0", "markdown>=3.4", "markdownify>=0.13", "beautifulsoup4>=4.12", "reportlab>=4.0"]
 keywords = ["writing", "editor", "rich text", "privacy", "terminal", "macos"]
 classifiers = [
     "Development Status :: 3 - Alpha",

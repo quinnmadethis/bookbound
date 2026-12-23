@@ -31,6 +31,7 @@ bookbound/
   files.py             names → paths, saving, theme file, one-window-per-file locks
   history.py           version history: when to keep a copy, thinning, listing
   convert.py           formatted text (HTML) ⇄ Markdown, for the `as md` view and .md files
+  export.py            `bkbd export`: PDF (ReportLab), plain text, and AO3-ready HTML
   app.py               the window: runs as its own process, talks to editor.js
   web/index.html       page layout and the ⌘/ shortcut help
   web/editor.js        editing, shortcuts, Markdown-style input, live theme reload

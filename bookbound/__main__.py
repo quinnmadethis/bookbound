@@ -4,6 +4,8 @@
     bkbd new NAME         make a document here and open it
     bkbd open NAME        open a document here
                           (add "as md" to either to edit it as Markdown)
+    bkbd export NAME as pdf|txt|ao3
+                          save a copy to share, in an exports/ folder
     bkbd history NAME     list saved versions of a document
     bkbd restore NAME N   bring back version N (add --as OTHER to restore into a copy)
     bkbd theme [edit|path|reset]
@@ -186,6 +188,34 @@ def cmd_restore(name: str, number: int, as_name: str | None, folder: Path) -> No
         f"What it said before is saved too: it's version 2 in  bkbd history {name}")
 
 
+def cmd_export(words: list[str], folder: Path) -> None:
+    from .export import FORMATS, export   # only loaded when exporting
+
+    if len(words) < 3 or words[-2].lower() != "as":
+        fail("say which format:  bkbd export NAME as pdf   (or  as txt,  as ao3)")
+    fmt = FORMATS.get(words[-1].lower())
+    if fmt is None:
+        close = difflib.get_close_matches(words[-1].lower(), FORMATS, n=1)
+        hint = f" Did you mean  as {close[0]}?" if close else ""
+        fail(f"'{words[-1]}' isn't an export format. Use  as pdf,  as txt  or  as ao3.{hint}")
+    name = " ".join(words[:-2])
+    path = must_find(name, folder)
+    if fmt == "txt" and path.suffix.lower() not in RICH_SUFFIXES | MD_SUFFIXES:
+        fail(f"{path.name} is already plain text.")
+    if is_open(path):
+        say(f"Note: {path.name} is open, so this exports what was last saved. "
+            f"Press ⌘S first to include newer edits.")
+    out, copied = export(path, fmt)
+    say(f"Exported {short(out, folder)}")
+    if copied:
+        say("Copied to your clipboard too. On AO3, switch the chapter text box to HTML "
+            "(not Rich Text) and paste.")
+    elif fmt == "ao3":
+        say("Open that file, copy everything, and paste it into AO3's HTML editor.")
+    if fmt == "pdf" and sys.platform == "darwin":
+        say(f'Open it with:  open "{short(out, folder)}"')
+
+
 def cmd_theme(action: str) -> None:
     if action == "reset":
         say(f"Theme reset: {ensure_user_theme(reset=True)}")
@@ -229,6 +259,14 @@ def _main(argv: list[str] | None = None) -> None:
         s.add_argument("--wait", action="store_true",
                        help="keep the terminal busy until the window closes (handy for debugging)")
 
+    e = sub.add_parser("export", help="save a copy to share: as pdf, as txt, or as ao3",
+                       usage="bkbd export NAME as {pdf,txt,ao3}",
+                       description="Save a copy of a document to share, in an exports/ folder "
+                                   "next to it. The document itself is never changed.")
+    e.add_argument("name", nargs="+", metavar="NAME",
+                   help="e.g.  chapter one as pdf.  Formats: pdf (print-ready), "
+                        "txt (plain text), ao3 (HTML to paste into AO3, also copied to the clipboard)")
+
     h = sub.add_parser("history", help="list saved versions of a document")
     h.add_argument("name", nargs="+")
 
@@ -249,6 +287,8 @@ def _main(argv: list[str] | None = None) -> None:
     elif args.command == "open":
         name, view = split_view(args.name)
         cmd_open(name, folder, args.wait, view)
+    elif args.command == "export":
+        cmd_export(args.name, folder)
     elif args.command == "history":
         cmd_history(" ".join(args.name), folder)
     elif args.command == "restore":
