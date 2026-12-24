@@ -50,11 +50,19 @@
     saved = current();   // read back so browser normalisation doesn't count as an edit
   }
 
+  function countWords(text) {
+    const trimmed = text.trim();
+    return trimmed === "" ? 0 : trimmed.split(/\s+/).length;
+  }
+
   // ---------- status ----------
   function refreshStatus() {
     const dirty = current() !== saved;
+    const count = countWords(ed.innerText);
+    const word = count === 1 ? "word" : "words";
     fileLabel.innerHTML = "";
     fileLabel.append(viewLabel ? `${name} · ${viewLabel}` : name);
+    fileLabel.append(` · ${count} ${word}`);
     if (dirty) {
       const dot = document.createElement("span");
       dot.className = "dirty";
