@@ -117,6 +117,22 @@ def create_doc(path: Path) -> None:
         write_atomic(path, "")
 
 
+# ---------------------------------------------------------------- trash
+def move_to_trash(path: Path) -> None:
+    """Move a file or folder to the macOS Trash (not a permanent delete).
+
+    Uses macOS's own file manager, so there's no "Terminal wants to control
+    Finder" prompt. The Trash renames things itself if a name is already there."""
+    if sys.platform != "darwin":
+        raise OSError("moving to the Trash only works on macOS for now")
+    from Foundation import NSURL, NSFileManager   # comes with pywebview on macOS
+
+    ok, _where, error = NSFileManager.defaultManager().trashItemAtURL_resultingItemURL_error_(
+        NSURL.fileURLWithPath_(str(path)), None, None)
+    if not ok:
+        raise OSError(str(error.localizedDescription()) if error else "couldn't move it to the Trash")
+
+
 # ---------------------------------------------------------------- one window per file
 # A tiny lock file per open document (kept in ~/.config/bookbound/locks, not in your
 # folders) holds the window's process id. If that process is gone, the lock is stale.

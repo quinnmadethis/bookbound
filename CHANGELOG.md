@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Delete:** `bkbd delete NAME` moves a document and its version history to the Trash (asks first; `--yes` to skip).
+
 ## 0.6.1
 
 - README: a step-by-step quickstart for people new to Terminal, and a table of contents.

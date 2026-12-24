@@ -19,6 +19,7 @@ Bookbound operates out of your computer terminal, using simple and straightforwa
 - [Writing](#writing)
 - [Export](#export)
 - [Version history](#version-history)
+- [Deleting](#deleting)
 - [Privacy](#privacy)
 - [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
@@ -189,15 +190,14 @@ Pasting always pastes plain text, so web pages can't drag in their own fonts and
 
 ## Export
 
-Save a copy to share. The document itself never changes.
+Save a copy to share. Exports go into an `exports/` folder next to the document.
+
 
 ```bash
 bkbd export chapter one as pdf    # print-ready: US Letter, 1-inch margins, page numbers
 bkbd export chapter one as txt    # plain text: formatting removed, lists and quotes kept readable
 bkbd export chapter one as ao3    # HTML for AO3, also copied to your clipboard
 ```
-
-Exports go into an `exports/` folder next to the document, so an export can never overwrite something you wrote.
 
 **Posting to AO3:** after `as ao3`, go to the chapter text box on AO3, switch it to **HTML** (not Rich Text) and paste. Bookbound puts each paragraph and each list on a single line, because AO3 turns extra line breaks in pasted HTML into stray breaks, and it keeps your deliberate blank lines as `<p>&nbsp;</p>` so AO3 doesn't drop them.
 
@@ -227,6 +227,15 @@ Versions of chapter one.html (newest first):
 - Versions live in a hidden `.bkbd-history` folder beside your documents, so they move and back up with the folder. In Finder, ⌘⇧. shows hidden files.
 - Close a document's window before restoring over it. `--as` works anytime.
 
+
+## Deleting
+
+```bash
+bkbd delete chapter one         # asks first, then moves it to the Trash
+bkbd delete chapter one --yes   # no question
+```
+
+Nothing is erased: the document goes to the macOS Trash, along with its version history (as "chapter one.html (history)"), so you can drag either back out. Close the document's window first. Exports in `exports/` are left alone.
 
 ## Privacy
 

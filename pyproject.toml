@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "bookbound"
 version = "0.6.1"
-description = "A tiny, private rich-text editor you open from the terminal. Local and bite-sized (byte-sized?)."
+description = "A completely local, hyper-customizable offline editor."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -31,7 +31,7 @@ Changelog = "https://github.com/quinnmadethis/bookbound/blob/main/CHANGELOG.md"
 bkbd = "bookbound.__main__:main"
 
 [tool.setuptools]
-packages = ["bookbound", "bookbound.web"]   # list web/ explicitly so its files always ship
+packages = ["bookbound", "bookbound.web"]
 
 [tool.setuptools.package-data]
 bookbound = ["*.css", "*.png"]

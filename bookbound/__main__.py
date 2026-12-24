@@ -6,6 +6,7 @@
                           (add "as md" to either to edit it as Markdown)
     bkbd export NAME as pdf|txt|ao3
                           save a copy to share, in an exports/ folder
+    bkbd delete NAME      move a document (and its history) to the Trash
     bkbd history NAME     list saved versions of a document
     bkbd restore NAME N   bring back version N (add --as OTHER to restore into a copy)
     bkbd theme [edit|path|reset]
@@ -22,7 +23,7 @@ import time
 from pathlib import Path
 
 from . import __version__, history
-from .files import (MD_SUFFIXES, RICH_SUFFIXES, config_dir, create_doc, doc_path, docs_in, ensure_user_theme,
+from .files import (MD_SUFFIXES, RICH_SUFFIXES, move_to_trash, config_dir, create_doc, doc_path, docs_in, ensure_user_theme,
                     find_doc, is_open, log_path, write_atomic)
 
 
@@ -216,6 +217,46 @@ def cmd_export(words: list[str], folder: Path) -> None:
         say(f'Open it with:  open "{short(out, folder)}"')
 
 
+def cmd_delete(name: str, folder: Path, yes: bool) -> None:
+    path = must_find(name, folder)
+    if is_open(path):
+        fail(f"{path.name} is open in a window. Close it first, then delete it.")
+
+    versions = history.versions(path)
+    count = f" and its {len(versions)} saved version{'s' if len(versions) != 1 else ''}" if versions else ""
+    if not yes:
+        if not sys.stdin.isatty():
+            fail(f"to delete without being asked, add --yes:  bkbd delete {name} --yes")
+        answer = input(f"Move {path.name}{count} to the Trash? [y/N] ").strip().lower()
+        if answer not in ("y", "yes"):
+            say("Kept it.")
+            return
+
+    try:
+        move_to_trash(path)
+        hist = history.history_dir(path)
+        if hist.is_dir():
+            # Give the history folder a clear name before it lands in the Trash,
+            # so it isn't mistaken for the document itself.
+            labelled = hist.with_name(f"{path.name} (history)")
+            hist.rename(labelled)
+            move_to_trash(labelled)
+            try:
+                labelled.parent.rmdir()      # remove .bkbd-history if nothing else is in it
+            except OSError:
+                pass
+    except OSError as e:
+        fail(f"couldn't delete {path.name}: {e}")
+
+    say(f"Moved {path.name} to the Trash.")
+    if versions:
+        say(f"Its version history is in the Trash too, as \"{path.name} (history)\".")
+    exports = folder / "exports"
+    if any(exports.glob(f"{path.stem}.*")) or (exports / f"{path.stem} - AO3.txt").exists():
+        say("Its exports in exports/ were left alone.")
+    say("Changed your mind? Open the Trash in Finder and drag it back into this folder.")
+
+
 def cmd_theme(action: str) -> None:
     if action == "reset":
         say(f"Theme reset: {ensure_user_theme(reset=True)}")
@@ -267,6 +308,12 @@ def _main(argv: list[str] | None = None) -> None:
                    help="e.g.  chapter one as pdf.  Formats: pdf (print-ready), "
                         "txt (plain text), ao3 (HTML to paste into AO3, also copied to the clipboard)")
 
+    d = sub.add_parser("delete", help="move a document (and its history) to the Trash",
+                       description="Move a document to the Trash, along with its version history. "
+                                   "Nothing is erased: you can drag it back out of the Trash.")
+    d.add_argument("name", nargs="+")
+    d.add_argument("-y", "--yes", action="store_true", help="don't ask first")
+
     h = sub.add_parser("history", help="list saved versions of a document")
     h.add_argument("name", nargs="+")
 
@@ -289,6 +336,8 @@ def _main(argv: list[str] | None = None) -> None:
         cmd_open(name, folder, args.wait, view)
     elif args.command == "export":
         cmd_export(args.name, folder)
+    elif args.command == "delete":
+        cmd_delete(" ".join(args.name), folder, args.yes)
     elif args.command == "history":
         cmd_history(" ".join(args.name), folder)
     elif args.command == "restore":
