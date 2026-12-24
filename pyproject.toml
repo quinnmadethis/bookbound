@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bookbound"
-version = "0.6.0"
+version = "0.6.1"
 description = "A tiny, private rich-text editor you open from the terminal. Local and bite-sized (byte-sized?)."
 readme = "README.md"
 license = "MIT"

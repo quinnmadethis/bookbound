@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.1
+
+- README: a step-by-step quickstart for people new to Terminal, and a table of contents.
+- Project links point to the repo's new home, github.com/quinnmadethis/bookbound.
+- README links to CONTRIBUTING, CHANGELOG and LICENSE now work on PyPI too.
+
 ## 0.6.0
 
 - **Markdown view:** add `as md` to `bkbd open` or `bkbd new` to edit a document as Markdown. The file keeps its own format.

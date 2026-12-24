@@ -243,7 +243,7 @@ Well, if you keep documents in iCloud Drive, Dropbox or similar, that service ca
 
 ## Contributing
 
-Bug reports and ideas are welcome in [Issues](https://github.com/quinnmadethis/bookbound/issues). To work on the code, see [CONTRIBUTING.md](CONTRIBUTING.md). Changes between versions are in [CHANGELOG.md](CHANGELOG.md).
+Bug reports and ideas are welcome in [Issues](https://github.com/quinnmadethis/bookbound/issues). To work on the code, see [CONTRIBUTING.md](https://github.com/quinnmadethis/bookbound/blob/main/CONTRIBUTING.md). Changes between versions are in [CHANGELOG.md](https://github.com/quinnmadethis/bookbound/blob/main/CHANGELOG.md).
 
 ## Disclaimer & License
 
@@ -251,4 +251,4 @@ Bookbound was made with the assistance of Claude, which handled structure, featu
 
 However, I did not use generative AI in any creative aspect of this project. Description, icon, concept (if that counts) was all me. I'm a professional writer & artist and would rather maim myself than use any sort of AI tool to do creative work. I made Bookbound because even though I always knew once I posted stuff on the internet it sort of no longer belonged to me, I always thought the process of making it -- the messy, rambly, incoherent jumble of words that form a draft -- was sacred. I'm not happy about it, but web scrapers and bots can have whatever stuff I *choose* to give them, however reluctantly. But they can't have the shit in my heart and brain. In your heart and brain.
 
-[MIT](LICENSE)
+[MIT](https://github.com/quinnmadethis/bookbound/blob/main/LICENSE)
