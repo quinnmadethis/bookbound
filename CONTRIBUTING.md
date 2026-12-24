@@ -3,7 +3,7 @@
 ## Set up
 
 ```bash
-git clone https://github.com/quinnathy/bookbound.git
+git clone https://github.com/quinnmadethis/bookbound.git
 cd bookbound
 python3 -m venv .venv
 source .venv/bin/activate

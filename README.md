@@ -25,7 +25,7 @@ pipx install bookbound
 Or the latest code straight from GitHub:
 
 ```bash
-pipx install git+https://github.com/quinnathy/bookbound
+pipx install git+https://github.com/quinnmadethis/bookbound
 ```
 
 Requires macOS and Python 3.9 or newer.
@@ -168,7 +168,7 @@ If you keep documents in iCloud Drive, Dropbox or similar, that service has copi
 
 ## Contributing
 
-Bug reports and ideas are welcome in [Issues](https://github.com/quinnathy/bookbound/issues). To work on the code, see [CONTRIBUTING.md](CONTRIBUTING.md). Changes between versions are in [CHANGELOG.md](CHANGELOG.md).
+Bug reports and ideas are welcome in [Issues](https://github.com/quinnmadethis/bookbound/issues). To work on the code, see [CONTRIBUTING.md](CONTRIBUTING.md). Changes between versions are in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

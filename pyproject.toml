@@ -23,9 +23,9 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/quinnathy/bookbound"
-Issues = "https://github.com/quinnathy/bookbound/issues"
-Changelog = "https://github.com/quinnathy/bookbound/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/quinnmadethis/bookbound"
+Issues = "https://github.com/quinnmadethis/bookbound/issues"
+Changelog = "https://github.com/quinnmadethis/bookbound/blob/main/CHANGELOG.md"
 
 [project.scripts]
 bkbd = "bookbound.__main__:main"
