@@ -34,5 +34,5 @@ bkbd = "bookbound.__main__:main"
 packages = ["bookbound", "bookbound.web"]   # list web/ explicitly so its files always ship
 
 [tool.setuptools.package-data]
-bookbound = ["*.css"]
+bookbound = ["*.css", "*.png"]
 "bookbound.web" = ["*.html", "*.js"]

@@ -19,6 +19,7 @@ from .files import (MD_SUFFIXES, RICH_SUFFIXES, DEFAULT_THEME, ensure_user_theme
                     take_lock, unwrap_html, user_theme_path, wrap_html, write_atomic)
 
 WEB = Path(__file__).parent / "web"
+ICON = Path(__file__).parent / "icon.png"     # made by tools/make_icon.py
 
 
 # ---------------------------------------------------------------- JS bridge
@@ -120,6 +121,25 @@ def build_page() -> str:
     return page
 
 
+def _mac_app_name(name: str) -> None:
+    """Make the menu bar say "Bookbound" instead of "Python".
+
+    Bookbound runs inside Python rather than as its own .app, so macOS would
+    show Python's name. pywebview builds the app menu from this name entry, so
+    setting it before the window starts is enough for the menu bar. (The Dock's
+    hover label still comes from Python itself; only a real .app changes that.)"""
+    if sys.platform != "darwin":
+        return
+    try:
+        from Foundation import NSBundle
+        bundle = NSBundle.mainBundle()
+        for info in (bundle.localizedInfoDictionary(), bundle.infoDictionary()):
+            if info is not None:
+                info["CFBundleName"] = name
+    except Exception:
+        pass        # cosmetic only: never stop a document opening over this
+
+
 def run(path: Path, view: str = "rich") -> None:
     """Open one window for one document. Blocks until the window closes."""
     ensure_user_theme()
@@ -137,8 +157,10 @@ def run(path: Path, view: str = "rich") -> None:
             text_select=True,
         )
         api._window = window
+        _mac_app_name("Bookbound")
         webview.start(
-            localization={"global.quitConfirmation": f"{path.name} has unsaved changes. Quit anyway?"}
+            icon=str(ICON) if ICON.exists() else None,   # the Dock / ⌘Tab icon
+            localization={"global.quitConfirmation": f"{path.name} has unsaved changes. Quit anyway?"},
         )
     finally:
         release_lock(path)

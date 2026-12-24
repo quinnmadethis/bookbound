@@ -36,6 +36,7 @@ bookbound/
   web/index.html       page layout and the ⌘/ shortcut help
   web/editor.js        editing, shortcuts, Markdown-style input, live theme reload
   default_theme.css    shipped theme, copied to ~/.config/bookbound/ on first run
+  icon.png             Dock icon (made from the artwork by tools/make_icon.py)
 ```
 
 The window is a small web page shown by [pywebview](https://pywebview.flowrl.com/). Python handles files; JavaScript handles editing. Any public method on the `Api` class in `app.py` can be called from JavaScript as `await pywebview.api.method_name()`. Names starting with `_` stay hidden from JavaScript.
@@ -43,6 +44,17 @@ The window is a small web page shown by [pywebview](https://pywebview.flowrl.com
 `bkbd new` / `open` start the window as a separate process (`python -m bookbound.app PATH VIEW`), so the terminal prompt comes straight back.
 
 **Format vs. view:** a document's *format* is its file type (`.html`, `.md`, `.txt`) and never changes. Its *view* (`rich` or `md`) is how the window shows it. `Api.load()` converts from the format to the view, and `Api.save()` converts back, so every format/view pair saves in the file's own format.
+
+## The app icon
+
+`icon.png` in the repo root is the artwork. `bookbound/icon.png` is the Dock icon made from it: the artwork on Apple's rounded-square shape, with the right margin and shadow, so it matches other Mac icons. After changing the artwork:
+
+```bash
+pip install pillow                 # only needed for this script
+python tools/make_icon.py          # rewrites bookbound/icon.png
+```
+
+Keep artwork at 1024×1024 with a solid background. Then commit both files.
 
 ## Debugging
 

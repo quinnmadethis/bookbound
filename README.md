@@ -164,7 +164,7 @@ If you keep documents in iCloud Drive, Dropbox or similar, that service has copi
 - **`bkbd: command not found`:** run `pipx ensurepath`, then open a new Terminal window.
 - **A window won't open:** `bkbd open NAME --wait` runs it in the foreground and prints any error. Errors from background windows go to `~/.config/bookbound/bookbound.log`.
 - **"already open in another window" but it isn't:** the window probably crashed. Run the command again: stale locks are cleared automatically once the old process is gone.
-- **The Dock shows "Python":** a known limitation until Bookbound ships as a proper Mac app.
+- **Hovering over the Dock icon says "Python":** the icon and the menu bar say Bookbound, but the Dock's hover label comes from Python itself. Only a full Mac app would change that, and Bookbound is a `pip install` on purpose.
 
 ## Contributing
 
